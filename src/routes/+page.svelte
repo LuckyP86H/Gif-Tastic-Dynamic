@@ -180,7 +180,7 @@ function favourite(gif: Gif) {
 
   <nav aria-label="Topics" class="topics">
     {#each preferences.topics as topic (topic)}
-      <span class="chip" class:active={topic.toLowerCase() === data.q.toLowerCase()}>
+      <span class={["chip", { active: topic.toLowerCase() === data.q.toLowerCase() }]}>
         <a href={href(topic)}>{topic}</a>
         {#if enhanced}
           <button class="remove" aria-label="Remove topic {topic}" onclick={() => preferences.removeTopic(topic)}>×</button>

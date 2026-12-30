@@ -1,6 +1,6 @@
 // Runs after every install. It always syncs SvelteKit's generated types. On Cloudflare Workers
-// Builds (which sets WORKERS_CI=1) it also builds the app, so the deploy command finds
-// .svelte-kit/cloudflare/_worker.js even when the dashboard's build command is empty.
+// Builds (which sets WORKERS_CI=1) it also builds the app, so the deploy command finds the
+// .svelte-kit/cloudflare output even when the dashboard's build command is empty.
 import { spawnSync } from "node:child_process";
 
 const run = (command, args) =>

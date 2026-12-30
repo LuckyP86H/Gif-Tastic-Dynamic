@@ -16,6 +16,9 @@ updates:
       # peer ranges stop at ^6, so typecheck fails. Revisit when they support 7.
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
+      # Hold majors: 10 needs the move to cloudflare.config.ts and the cf CLI; do that as its own change.
+      - dependency-name: "@sveltejs/adapter-cloudflare"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
