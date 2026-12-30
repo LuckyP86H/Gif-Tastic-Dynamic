@@ -35,7 +35,7 @@ test("search, then load 10 more without losing the first 10", async ({ page }) =
 test("shows how much lighter video is than GIF", async ({ page }) => {
   await page.goto("/?q=celebrate");
   await expect(page.getByTestId("meter")).toContainText(
-    /These 10 clips weigh\s+[\d.]+ [KM]?B\s+as video, instead of\s+[\d.]+ [KM]?B\s+as GIF: \d+× lighter/,
+    /These 10 clips weigh\s+[\d.]+ [KM]?B\s+as video,\s+instead of\s+[\d.]+ [KM]?B\s+as GIF: \d+× lighter/,
   );
 });
 

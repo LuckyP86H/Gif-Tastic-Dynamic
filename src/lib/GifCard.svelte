@@ -1,34 +1,34 @@
 <script lang="ts">
-import type { Gif } from "./gif.ts";
+  import type { Gif } from "./gif.ts";
 
-interface Props {
-  gif: Gif;
-  /** False during server rendering and without JavaScript: then the browser's own controls show. */
-  enhanced: boolean;
-  reducedMotion: boolean;
-  favourite: boolean;
-  onfavourite: (gif: Gif) => void;
-  oncopy: (gif: Gif) => void;
-}
+  interface Props {
+    gif: Gif;
+    /** False during server rendering and without JavaScript: then the browser's own controls show. */
+    enhanced: boolean;
+    reducedMotion: boolean;
+    favourite: boolean;
+    onfavourite: (gif: Gif) => void;
+    oncopy: (gif: Gif) => void;
+  }
 
-let { gif, enhanced, reducedMotion, favourite, onfavourite, oncopy }: Props = $props();
+  let { gif, enhanced, reducedMotion, favourite, onfavourite, oncopy }: Props = $props();
 
-let video: HTMLVideoElement | undefined = $state();
-let playing = $state(false);
+  let video: HTMLVideoElement | undefined = $state();
+  let playing = $state(false);
 
-function play() {
-  video
-    ?.play()
-    .then(() => (playing = true))
-    .catch(() => (playing = false));
-}
-function pause() {
-  video?.pause();
-  playing = false;
-}
-// Hover and focus preview the clip, unless the visitor asked their system for less motion.
-const preview = () => !reducedMotion && play();
-const unpreview = () => !reducedMotion && pause();
+  function play() {
+    video
+      ?.play()
+      .then(() => (playing = true))
+      .catch(() => (playing = false));
+  }
+  function pause() {
+    video?.pause();
+    playing = false;
+  }
+  // Hover and focus preview the clip, unless the visitor asked their system for less motion.
+  const preview = () => !reducedMotion && play();
+  const unpreview = () => !reducedMotion && pause();
 </script>
 
 <figure class="card">
@@ -80,11 +80,23 @@ const unpreview = () => !reducedMotion && pause();
           class="icon"
           aria-pressed={favourite}
           aria-label="{favourite ? 'Remove from' : 'Add to'} favourites: {gif.title}"
-          onclick={() => onfavourite(gif)}>{favourite ? "★" : "☆"}</button
+          onclick={() => onfavourite(gif)}
         >
-        <button class="icon" aria-label="Copy link: {gif.title}" onclick={() => oncopy(gif)}>🔗</button>
+          {favourite ? "★" : "☆"}
+        </button>
+        <button class="icon" aria-label="Copy link: {gif.title}" onclick={() => oncopy(gif)}>
+          🔗
+        </button>
       {/if}
-      <a class="icon" href={gif.page} target="_blank" rel="noreferrer" aria-label="Open: {gif.title}">↗</a>
+      <a
+        class="icon"
+        href={gif.page}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Open: {gif.title}"
+      >
+        ↗
+      </a>
     </span>
   </figcaption>
 </figure>
