@@ -48,8 +48,10 @@ jobs:
       - run: bun run e2e
       - run: bun run knip
 
-      # Production dependencies only: dev-tool advisories are handled by Dependabot
-      # and must not block unrelated changes.
+      # All dependencies, dev tools included (no --production): a high-severity
+      # advisory in the toolchain blocks too. The ws override in package.json
+      # exists for this step; drop it once miniflare and @cloudflare/vite-plugin
+      # both depend on a fixed ws.
       - run: bun audit --audit-level=high
 
       - name: Keep the Playwright report when a test fails
