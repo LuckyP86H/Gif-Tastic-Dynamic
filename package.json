@@ -23,7 +23,8 @@
     "cf:deploy": "bun run build && wrangler deploy",
     "demo-clips": "bun scripts/make-demo-clips.mjs",
     "gifs": "bun scripts/make-gifs.mjs",
-    "validate": "bun run lint && bun run typecheck && bun run test && bun run build && bun run e2e && bun run knip"
+    "audit": "bun audit --audit-level=high",
+    "validate": "bun run cf-typegen && git diff --exit-code worker-configuration.d.ts && bun run lint && bun run typecheck && bun run test && bun run build && bun run e2e && bun run knip && bun run audit"
   },
   "dependencies": {
     "zod": "^4.6.7"
